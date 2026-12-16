@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# EmailSubmit
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Formulário de contato em React integrado ao [EmailJS](https://www.emailjs.com/), criado com o Create React App.
 
-## Available Scripts
+## Sobre o projeto
 
-In the project directory, you can run:
+O projeto envia mensagens de contato diretamente do navegador usando o SDK `@emailjs/browser`, sem a necessidade de um back-end próprio. O formulário possui os campos **Name**, **Email** e **Message** e é estilizado com `styled-components`.
 
-### `npm start`
+## Tecnologias
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 17
+- Create React App (`react-scripts`)
+- `@emailjs/browser`
+- `styled-components`
+- Testing Library
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Como rodar localmente
 
-### `npm test`
+Requisitos: Node.js 16+ e npm.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+# instalar dependências
+npm install
 
-### `npm run build`
+# ambiente de desenvolvimento
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A aplicação abre em [http://localhost:3000](http://localhost:3000).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Scripts disponíveis
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Comando | Descrição |
+| --- | --- |
+| `npm start` | Inicia o servidor de desenvolvimento |
+| `npm test` | Executa os testes em modo watch |
+| `npm test -- --watchAll=false` | Executa os testes uma única vez |
+| `npm run build` | Gera o build de produção em `build/` |
+| `npm run eject` | Expõe a configuração do Create React App (irreversível) |
 
-### `npm run eject`
+## Configuração do EmailJS
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+As chaves de integração (`service`, `template` e public key) estão em `src/components/contact.jsx`. Para enviar e-mails para outra conta, substitua esses valores pelos dados do seu projeto no painel do EmailJS.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Estrutura
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+public/                  arquivos estáticos e HTML base
+src/
+  components/contact.jsx formulário e integração com EmailJS
+  App.js                 composição da página
+  index.js               ponto de entrada
+  *.css                  estilos globais e da aplicação
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Qualidade e testes
 
-## Learn More
+Os testes usam Jest e React Testing Library, configurados pelo Create React App. Para rodar a suíte uma vez:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+CI=true npm test
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Build de produção
 
-### Code Splitting
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Os arquivos otimizados são gerados na pasta `build/`, prontos para deploy em qualquer hospedagem estática.
