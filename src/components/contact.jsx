@@ -1,14 +1,14 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import styled from "styled-components";
 
-// npm i @emailjs/browser
-
 const Contact = () => {
   const form = useRef();
+  const [status, setStatus] = useState("idle");
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setStatus("sending");
 
     emailjs
       .sendForm(
@@ -21,9 +21,11 @@ const Contact = () => {
         (result) => {
           console.log(result.text);
           console.log("message sent");
+          setStatus("sent");
         },
         (error) => {
           console.log(error.text);
+          setStatus("error");
         }
       );
   };
@@ -31,13 +33,35 @@ const Contact = () => {
   return (
     <StyledContactForm>
       <form ref={form} onSubmit={sendEmail}>
-        <label>Name</label>
-        <input type="text" name="user_name" />
-        <label>Email</label>
-        <input type="email" name="user_email" />
-        <label>Message</label>
-        <textarea name="message" />
-        <input type="submit" value="Send" />
+        <label htmlFor="user_name">Name</label>
+        <input
+          id="user_name"
+          type="text"
+          name="user_name"
+          autoComplete="name"
+          required
+        />
+        <label htmlFor="user_email">Email</label>
+        <input
+          id="user_email"
+          type="email"
+          name="user_email"
+          autoComplete="email"
+          required
+        />
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" required />
+        <input
+          type="submit"
+          value={status === "sending" ? "Sending..." : "Send"}
+          disabled={status === "sending"}
+        />
+        {status === "sent" && (
+          <p role="status">Message sent successfully.</p>
+        )}
+        {status === "error" && (
+          <p role="alert">Unable to send your message. Please try again.</p>
+        )}
       </form>
     </StyledContactForm>
   );
@@ -95,6 +119,11 @@ const StyledContactForm = styled.div`
       background: rgb(249, 105, 14);
       color: white;
       border: none;
+    }
+
+    p {
+      margin-top: 1rem;
+      font-size: 14px;
     }
   }
 `;
